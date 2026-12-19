@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../data/posts';
+import { site } from '../data/site';
+const posts = (await getPosts()).slice(0, 6);
+---
+<Base>
+  <section class="hero">
+    <h1>{site.title}</h1>
+    <p>{site.description}写给自己，也写给同样在用 AI 改造工作流的开发者。</p>
+  </section>
+  <div class="section-head"><h2>最新文章</h2><a href="/posts/">全部文章</a></div>
+  <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+</Base>

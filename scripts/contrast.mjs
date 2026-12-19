@@ -1,0 +1,31 @@
+import { readFileSync } from 'node:fs';
+
+// 从 global.css 读取令牌，按 WCAG 2.x 公式计算对比度。
+const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+const grab = (block) => Object.fromEntries([...block.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
+const light = grab(css.match(/:root \{([^}]*)\}/)[1]);
+const dark = { ...light, ...grab(css.match(/:root\[data-theme="dark"\] \{([^}]*)\}/)[1]) };
+
+const lum = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+// [前景, 背景, 最低比值]：正文与链接 4.5，按钮文字 4.5。
+const pairs = [
+  ['fg', 'bg', 4.5], ['fg', 'block', 4.5], ['fg', 'block-2', 4.5],
+  ['fg-2', 'bg', 4.5], ['fg-2', 'block', 4.5], ['fg-2', 'block-2', 4.5],
+  ['accent-ink', 'bg', 4.5], ['accent-ink', 'block', 4.5], ['accent-ink', 'block-2', 4.5],
+  ['on-accent', 'accent', 4.5], ['fg', 'code-bg', 4.5], ['fg-2', 'bg', 4.5],
+];
+let fail = 0;
+for (const [name, t] of [['light', light], ['dark', dark]]) {
+  for (const [f, b, min] of pairs) {
+    const r = ratio(t[f], t[b]);
+    const ok = r >= min; if (!ok) fail++;
+    console.log(`${name.padEnd(5)} ${f.padEnd(10)} on ${b.padEnd(8)} ${r.toFixed(2).padStart(6)}  need ${min}  ${ok ? 'ok' : 'FAIL'}`);
+  }
+}
+process.exit(fail ? 1 : 0);

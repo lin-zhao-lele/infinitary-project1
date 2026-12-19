@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tools } from '../../data/site';
+---
+<Base title="工具" description="我日常在用、值得推荐的 AI 与开发工具。">
+  <h1 class="page-title">工具</h1>
+  <p class="lede">日常在用、觉得值得推荐的 AI 与开发工具。</p>
+  <div class="grid">
+    {tools.map((t) => (
+      <a class="card" href={t.url} rel="noopener">
+        <span class="meta">{t.kind}</span>
+        <h3>{t.name}</h3>
+        <p>{t.note}</p>
+      </a>
+    ))}
+  </div>
+</Base>

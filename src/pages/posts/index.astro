@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../data/posts';
+const posts = await getPosts();
+---
+<Base title="文章" description="全部文章，按时间倒序。">
+  <h1 class="page-title">文章</h1>
+  <p class="lede">共 {posts.length} 篇，按时间倒序。</p>
+  <div class="list">{posts.map((p) => <PostCard post={p} />)}</div>
+</Base>
