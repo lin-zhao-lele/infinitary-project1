@@ -8,7 +8,7 @@ const posts = (await getPosts()).slice(0, 6);
 <Base>
   <section class="hero">
     <h1>{site.title}</h1>
-    <p>{site.description}写给自己，也写给同样在用 AI 改造工作流的开发者。</p>
+    <p>{site.description}写给自己，也写给同样在用 AI 改造工作流的<span class="nb">开发者</span>。</p>
   </section>
   <div class="section-head"><h2>最新文章</h2><a href="/posts/">全部文章</a></div>
   <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>

@@ -5,7 +5,7 @@ interface Props { title?: string; description?: string; }
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
 const path = Astro.url.pathname;
-const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const current = (href: string) => path.startsWith(href);
 ---
 <!doctype html>
 <html lang="zh-CN">
