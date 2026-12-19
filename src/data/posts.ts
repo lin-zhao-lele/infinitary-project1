@@ -1,6 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { withBase } from './site';
 
 export type Post = CollectionEntry<'posts'>;
 
@@ -27,5 +26,5 @@ const countBy = (keys: string[]) => {
 };
 export const tagCounts = (posts: Post[]) => countBy(posts.flatMap((p) => p.data.tags));
 export const categoryCounts = (posts: Post[]) => countBy(posts.flatMap((p) => (p.data.category ? [p.data.category] : [])));
-export const tagHref = (t: string) => `${base}/tags/${encodeURIComponent(t)}/`;
-export const categoryHref = (c: string) => `${base}/categories/${encodeURIComponent(c)}/`;
+export const tagHref = (t: string) => withBase(`/tags/${encodeURIComponent(t)}/`);
+export const categoryHref = (c: string) => withBase(`/categories/${encodeURIComponent(c)}/`);

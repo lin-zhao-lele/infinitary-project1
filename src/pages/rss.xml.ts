@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: site.title,
     description: site.description,
-    site: context.site!,
+    site: new URL(withBase('/'), context.site!),
     customData: '<language>zh-cn</language>',
     items: posts.map((p) => ({
       title: p.data.title,
