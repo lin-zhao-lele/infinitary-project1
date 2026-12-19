@@ -27,4 +27,19 @@ draft: true            # 可选，true 时不发布
 - 主题：首次访问默认浅色，用页头按钮切换并记住选择，不跟随系统。
 - 搜索：`npm run build` 会在构建后用 Pagefind 生成静态索引（`dist/pagefind/`），支持中文。开发服务器（`npm run dev`）没有索引，要试搜索请先 `npm run build` 再 `npm run preview`。
 - 新增样式颜色后运行 `npm run contrast` 校验对比度。
-- `astro.config.mjs` 里的 `site` 是占位域名，上线前替换。
+- `astro.config.mjs` 里 `site`（`https://lin-zhao-lele.github.io`）与 `base`（`/infinitary-project1`）决定线上地址；站内链接都经 `src/data/site.ts` 的 `withBase()` 生成，新增链接请照此写，不要写以 `/` 开头的裸路径。
+
+## 发布到 GitHub Pages
+
+推送到 `main` 后，`.github/workflows/deploy.yml` 用 Node 22 执行 `npm ci`、`npm run build`，并把 `dist/` 部署到 GitHub Pages。只需做一次的准备：
+
+1. 在 GitHub 创建仓库 `lin-zhao-lele/infinitary-project1`（空仓库即可）。
+2. 本地关联并推送：
+   ```bash
+   git remote add origin git@github.com:lin-zhao-lele/infinitary-project1.git
+   git push -u origin main
+   ```
+3. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
+4. 在 **Actions** 页等 “Deploy to GitHub Pages” 变绿（也可手动 Run workflow）；之后访问 <https://lin-zhao-lele.github.io/infinitary-project1/>。
+
+日常写作：在 `src/content/posts/` 新增或修改 Markdown，提交并 `git push`，几分钟内自动上线。若 Pages 源没选 GitHub Actions，部署任务会失败。仓库改名或换自定义域名时，同步修改 `astro.config.mjs` 的 `site` 和 `base`。

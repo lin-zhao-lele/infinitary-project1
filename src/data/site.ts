@@ -4,12 +4,15 @@ export const site = {
   author: '博主',
 };
 
+// 站内链接统一经此函数，才能带上 astro.config 的 base（项目站部署在子路径下）。
+export const withBase = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
+
 export const nav = [
-  { href: '/posts/', label: '文章' },
-  { href: '/tags/', label: '标签' },
-  { href: '/search/', label: '搜索' },
-  { href: '/tools/', label: '工具' },
-  { href: '/about/', label: '关于' },
+  { href: withBase('/posts/'), label: '文章' },
+  { href: withBase('/tags/'), label: '标签' },
+  { href: withBase('/search/'), label: '搜索' },
+  { href: withBase('/tools/'), label: '工具' },
+  { href: withBase('/about/'), label: '关于' },
 ];
 
 export const tools = [

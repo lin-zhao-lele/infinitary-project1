@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// 部署域名未定（部署不在范围内）；site 仅用于生成 RSS 的绝对链接，上线前改成真实域名。
+// GitHub Pages 项目站：地址为 site + base。改仓库名或换成自定义域名时，两项要一起改。
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://lin-zhao-lele.github.io',
+  base: '/infinitary-project1',
   // 代码块在两套主题下都用同一块深色面，只用一套深色高亮配色；其对比度由 scripts/contrast.mjs 校验。
   markdown: { syntaxHighlight: 'shiki', shikiConfig: { theme: 'github-dark-default' } },
 });

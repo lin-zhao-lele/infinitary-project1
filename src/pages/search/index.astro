@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { withBase } from '../../data/site';
 ---
 <Base title="搜索" description="站内全文搜索。">
   <h1 class="page-title">搜索</h1>
   <p class="lede">在全部文章的标题与正文里查找，支持中文。</p>
-  <input class="search-box" id="q" type="search" placeholder="输入关键词，例如：模型" aria-label="搜索关键词" autocomplete="off" />
+  <input class="search-box" id="q" data-base={withBase('/')} type="search" placeholder="输入关键词，例如：模型" aria-label="搜索关键词" autocomplete="off" />
   <p class="meta" id="status" role="status" aria-live="polite"></p>
   <div class="results" id="results"></div>
   <script is:inline type="module">
@@ -12,7 +13,7 @@ import Base from '../../layouts/Base.astro';
     var pf, timer, seq = 0;
     async function load() {
       if (pf) return pf;
-      try { pf = await import('/pagefind/pagefind.js'); await pf.options({ baseUrl: '/' }); } catch (e) { pf = null; }
+      try { var base = q.dataset.base; pf = await import(base + 'pagefind/pagefind.js'); await pf.options({ baseUrl: base }); } catch (e) { pf = null; }
       return pf;
     }
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import Filters from '../../components/Filters.astro';
+import { withBase } from '../../data/site';
 import { getPosts, tagCounts, categoryCounts } from '../../data/posts';
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -11,7 +12,7 @@ const { name, posts, all } = Astro.props;
 ---
 <Base title={`标签：${name}`} description={`标签“${name}”下的文章。`}>
   <h1 class="page-title">标签：{name}</h1>
-  <p class="lede">共 {posts.length} 篇。<a href="/tags/">全部标签</a></p>
+  <p class="lede">共 {posts.length} 篇。<a href={withBase('/tags/')}>全部标签</a></p>
   <Filters tags={tagCounts(all)} categories={categoryCounts(all)} current={{ kind: 'tag', name }} />
   <div class="list">{posts.map((p) => <PostCard post={p} />)}</div>
 </Base>

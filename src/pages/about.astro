@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../data/site';
 ---
 <Base title="关于" description="关于这个博客和它的作者。">
   <h1 class="page-title">关于</h1>
   <div class="prose-page">
     <p>这里记录我在 IT 与 AI 方向的学习、实验和工具选择：怎么让模型真正帮上忙，哪些工具值得长期用，哪些坑可以提前绕开。</p>
-    <p>博客是纯静态站点，没有评论、统计或第三方脚本。想订阅更新，用 <a href="/rss.xml">RSS</a> 即可。</p>
+    <p>博客是纯静态站点，没有评论、统计或第三方脚本。想订阅更新，用 <a href={withBase('/rss.xml')}>RSS</a> 即可。</p>
     <p>内容只代表个人经验，工具和模型更新很快，文中结论以发布日期为准。</p>
   </div>
 </Base>

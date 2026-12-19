@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, nav } from '../data/site';
+import { site, nav, withBase } from '../data/site';
 interface Props { title?: string; description?: string; }
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} · ${site.title}` : site.title;
@@ -14,8 +14,8 @@ const current = (href: string) => path.startsWith(href);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href={withBase('/rss.xml')} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       // 在首次绘制前套用已保存的主题，避免闪烁；未保存则保持默认浅色（不跟随系统）。
       try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
@@ -25,7 +25,7 @@ const current = (href: string) => path.startsWith(href);
     <a class="skip" href="#main">跳到正文</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">{site.title}</a>
+        <a class="brand" href={withBase('/')}>{site.title}</a>
         <nav class="site-nav" aria-label="主导航">
           {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
@@ -34,7 +34,7 @@ const current = (href: string) => path.startsWith(href);
     </header>
     <main id="main"><div class="wrap"><slot /></div></main>
     <footer class="site-footer">
-      <div class="wrap"><span>© {new Date().getFullYear()} {site.title}</span><span><a href="/rss.xml">订阅 RSS</a> · 用 Astro 构建</span></div>
+      <div class="wrap"><span>© {new Date().getFullYear()} {site.title}</span><span><a href={withBase('/rss.xml')}>订阅 RSS</a> · 用 Astro 构建</span></div>
     </footer>
     <script is:inline>
       document.getElementById('theme-btn').addEventListener('click', function () {
