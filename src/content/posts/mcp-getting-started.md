@@ -3,6 +3,7 @@ title: MCP 入门：让模型用统一的方式连接工具
 description: Model Context Protocol 解决什么问题，由哪几部分组成，以及怎样写一个最小的服务端。
 date: 2026-12-04
 tags: [MCP, AI 工具]
+category: AI 工具
 ---
 模型本身只会生成文字。想让它查数据库、读文件或调用内部接口，就得有一座桥。Model Context Protocol（MCP）是这座桥的开放约定：工具按同一种方式暴露，任何支持它的客户端都能直接使用。
 

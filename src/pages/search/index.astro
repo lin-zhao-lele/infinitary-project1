@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="搜索" description="站内全文搜索。">
+  <h1 class="page-title">搜索</h1>
+  <p class="lede">在全部文章的标题与正文里查找，支持中文。</p>
+  <input class="search-box" id="q" type="search" placeholder="输入关键词，例如：模型" aria-label="搜索关键词" autocomplete="off" />
+  <p class="meta" id="status" role="status" aria-live="polite"></p>
+  <div class="results" id="results"></div>
+  <script is:inline type="module">
+    var q = document.getElementById('q'), out = document.getElementById('results'), status = document.getElementById('status');
+    var pf, timer, seq = 0;
+    async function load() {
+      if (pf) return pf;
+      try { pf = await import('/pagefind/pagefind.js'); await pf.options({ baseUrl: '/' }); } catch (e) { pf = null; }
+      return pf;
+    }
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    async function run() {
+      var term = q.value.trim(), my = ++seq;
+      history.replaceState(null, '', term ? '?q=' + encodeURIComponent(term) : location.pathname);
+      if (!term) { out.innerHTML = ''; status.textContent = ''; return; }
+      var p = await load();
+      if (!p) { status.textContent = '搜索索引尚未生成：请先运行 npm run build，再用 npm run preview 预览。'; return; }
+      var res = await p.search(term);
+      var items = await Promise.all(res.results.slice(0, 20).map(function (r) { return r.data(); }));
+      if (my !== seq) return;
+      status.textContent = items.length ? '找到 ' + res.results.length + ' 篇相关文章' : '没有找到“' + term + '”相关的文章';
+      out.innerHTML = items.map(function (d) {
+        return '<a class="result" href="' + esc(d.url) + '"><h3>' + esc(d.meta.title || '') + '</h3><p>' + d.excerpt + '</p></a>';
+      }).join('');
+    }
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+    var init = new URLSearchParams(location.search).get('q');
+    if (init) { q.value = init; run(); }
+  </script>
+</Base>

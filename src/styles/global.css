@@ -24,12 +24,6 @@
   --accent-ink: #9AA3F5;
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0A0A0C; --block: #16161A; --block-2: #202026; --fg: #ECECEF; --fg-2: #A1A1AA;
-    --accent-ink: #9AA3F5; color-scheme: dark;
-  }
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -148,3 +142,24 @@ a:active { color: var(--fg); }
 .notfound h1 { font-size: 4rem; color: var(--accent-ink); }
 .notfound p { color: var(--fg-2); margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.tag { text-decoration: none; }
+a.tag:hover { background: var(--accent); color: var(--on-accent); }
+a.tag:active { background: var(--accent); color: var(--on-accent); }
+.cat { color: var(--accent-ink); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+.chips a { background: var(--block); color: var(--fg); text-decoration: none; padding: 4px 14px; border-radius: 999px; font-size: 0.95rem; }
+.chips a:hover { background: var(--block-2); }
+.chips a:active { background: var(--block-2); color: var(--fg); }
+.chips a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.chips small { color: var(--fg-2); margin-left: 4px; }
+.chips a[aria-current="page"] small { color: var(--on-accent); }
+.search-box { width: 100%; max-width: 780px; font: inherit; color: var(--fg); background: var(--block); border: 0; border-radius: 12px; padding: 12px 16px; margin-bottom: 24px; }
+.search-box::placeholder { color: var(--fg-2); }
+.results { display: grid; gap: 12px; max-width: 780px; }
+.result { display: block; padding: 20px 24px; background: var(--block); border-radius: 16px; color: var(--fg); text-decoration: none; }
+.result:hover, .result:active { background: var(--block-2); color: var(--fg); }
+.result h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.result p { color: var(--fg-2); font-size: 0.95rem; }
+.result mark { background: none; color: var(--accent-ink); font-weight: 700; }
+.filter-h { font-size: 0.85rem; color: var(--fg-2); font-weight: 600; margin-bottom: 10px; }

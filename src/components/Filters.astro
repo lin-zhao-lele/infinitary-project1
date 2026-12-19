@@ -1,0 +1,12 @@
+---
+import { tagHref, categoryHref } from '../data/posts';
+interface Props { tags: { name: string; count: number }[]; categories: { name: string; count: number }[]; current?: { kind: 'tag' | 'category'; name: string }; }
+const { tags, categories, current } = Astro.props;
+const on = (kind: string, name: string) => (current?.kind === kind && current.name === name ? 'page' : undefined);
+---
+{categories.length > 0 && (<>
+  <h2 class="filter-h">分类</h2>
+  <div class="chips">{categories.map((c) => <a href={categoryHref(c.name)} aria-current={on('category', c.name)}>{c.name}<small>{c.count}</small></a>)}</div>
+</>)}
+<h2 class="filter-h">标签</h2>
+<div class="chips">{tags.map((t) => <a href={tagHref(t.name)} aria-current={on('tag', t.name)}>{t.name}<small>{t.count}</small></a>)}</div>

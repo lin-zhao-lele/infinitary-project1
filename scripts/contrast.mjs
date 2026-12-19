@@ -5,10 +5,7 @@ const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), '
 const grab = (block) => Object.fromEntries([...block.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
 const light = grab(css.match(/:root \{([^}]*)\}/)[1]);
 const dark = { ...light, ...grab(css.match(/:root\[data-theme="dark"\] \{([^}]*)\}/)[1]) };
-// 系统深色（无手动选择）的令牌单独写在媒体查询里，必须与手动深色一致。
-const systemDark = { ...light, ...grab(css.match(/:root:not\(\[data-theme="light"\]\) \{([^}]*)\}/)[1]) };
 let fail = 0;
-for (const k of Object.keys(dark)) if (dark[k] !== systemDark[k]) { fail++; console.log(`MISMATCH --${k}: data-theme dark ${dark[k]} vs system dark ${systemDark[k]}`); }
 
 const lum = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -31,7 +28,7 @@ for (const [name, c] of Object.entries(tokens)) {
   const ok = r >= 4.5; if (!ok) fail++;
   console.log(`code  ${name.padEnd(10)} on code-bg  ${r.toFixed(2).padStart(6)}  need 4.5  ${ok ? 'ok' : 'FAIL'}`);
 }
-for (const [name, t] of [['light', light], ['dark', dark], ['sysdk', systemDark]]) {
+for (const [name, t] of [['light', light], ['dark', dark]]) {
   for (const [f, b, min] of pairs) {
     const r = ratio(t[f], t[b]);
     const ok = r >= min; if (!ok) fail++;

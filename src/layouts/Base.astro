@@ -17,7 +17,7 @@ const current = (href: string) => path.startsWith(href);
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
-      // 在首次绘制前套用已保存的主题，避免闪烁；未保存则交给 CSS 跟随系统。
+      // 在首次绘制前套用已保存的主题，避免闪烁；未保存则保持默认浅色（不跟随系统）。
       try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
   </head>
@@ -39,7 +39,7 @@ const current = (href: string) => path.startsWith(href);
     <script is:inline>
       document.getElementById('theme-btn').addEventListener('click', function () {
         var root = document.documentElement;
-        var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        var dark = root.dataset.theme === 'dark';
         var next = dark ? 'light' : 'dark';
         root.dataset.theme = next;
         try { localStorage.setItem('theme', next); } catch (e) {}

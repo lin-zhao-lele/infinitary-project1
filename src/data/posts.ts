@@ -17,3 +17,13 @@ export function readingMinutes(body = ''): number {
 
 export const fmtDate = (d: Date) =>
   new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(d);
+
+const countBy = (keys: string[]) => {
+  const m = new Map<string, number>();
+  for (const k of keys) m.set(k, (m.get(k) ?? 0) + 1);
+  return [...m].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'));
+};
+export const tagCounts = (posts: Post[]) => countBy(posts.flatMap((p) => p.data.tags));
+export const categoryCounts = (posts: Post[]) => countBy(posts.flatMap((p) => (p.data.category ? [p.data.category] : [])));
+export const tagHref = (t: string) => `/tags/${encodeURIComponent(t)}/`;
+export const categoryHref = (c: string) => `/categories/${encodeURIComponent(c)}/`;

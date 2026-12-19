@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import Filters from '../../components/Filters.astro';
+import { getPosts, tagCounts, categoryCounts } from '../../data/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return categoryCounts(posts).map(({ name }) => ({ params: { name }, props: { name, posts: posts.filter((p) => p.data.category === name), all: posts } }));
+}
+const { name, posts, all } = Astro.props;
+---
+<Base title={`分类：${name}`} description={`分类“${name}”下的文章。`}>
+  <h1 class="page-title">分类：{name}</h1>
+  <p class="lede">共 {posts.length} 篇。<a href="/tags/">全部标签与分类</a></p>
+  <Filters tags={tagCounts(all)} categories={categoryCounts(all)} current={{ kind: 'category', name }} />
+  <div class="list">{posts.map((p) => <PostCard post={p} />)}</div>
+</Base>

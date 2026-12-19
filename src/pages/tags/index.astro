@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Filters from '../../components/Filters.astro';
+import { getPosts, tagCounts, categoryCounts } from '../../data/posts';
+const posts = await getPosts();
+---
+<Base title="标签与分类" description="按标签或分类浏览文章。">
+  <h1 class="page-title">标签与分类</h1>
+  <p class="lede">点一个标签或分类，查看对应文章。</p>
+  <Filters tags={tagCounts(posts)} categories={categoryCounts(posts)} />
+</Base>
