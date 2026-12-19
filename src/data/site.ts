@@ -5,7 +5,6 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/', label: '首页' },
   { href: '/posts/', label: '文章' },
   { href: '/tools/', label: '工具' },
   { href: '/about/', label: '关于' },

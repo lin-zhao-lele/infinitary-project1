@@ -5,6 +5,10 @@ const css = readFileSync(new URL('../src/styles/global.css', import.meta.url), '
 const grab = (block) => Object.fromEntries([...block.matchAll(/--([a-z0-9-]+):\s*(#[0-9A-Fa-f]{6})/g)].map((m) => [m[1], m[2]]));
 const light = grab(css.match(/:root \{([^}]*)\}/)[1]);
 const dark = { ...light, ...grab(css.match(/:root\[data-theme="dark"\] \{([^}]*)\}/)[1]) };
+// 系统深色（无手动选择）的令牌单独写在媒体查询里，必须与手动深色一致。
+const systemDark = { ...light, ...grab(css.match(/:root:not\(\[data-theme="light"\]\) \{([^}]*)\}/)[1]) };
+let fail = 0;
+for (const k of Object.keys(dark)) if (dark[k] !== systemDark[k]) { fail++; console.log(`MISMATCH --${k}: data-theme dark ${dark[k]} vs system dark ${systemDark[k]}`); }
 
 const lum = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -18,10 +22,16 @@ const pairs = [
   ['fg', 'bg', 4.5], ['fg', 'block', 4.5], ['fg', 'block-2', 4.5],
   ['fg-2', 'bg', 4.5], ['fg-2', 'block', 4.5], ['fg-2', 'block-2', 4.5],
   ['accent-ink', 'bg', 4.5], ['accent-ink', 'block', 4.5], ['accent-ink', 'block-2', 4.5],
-  ['on-accent', 'accent', 4.5], ['fg', 'code-bg', 4.5], ['fg-2', 'bg', 4.5],
+  ['on-accent', 'accent', 4.5], ['code-fg', 'code-bg', 4.5],
 ];
-let fail = 0;
-for (const [name, t] of [['light', light], ['dark', dark]]) {
+// 代码块高亮配色（github-dark-default）：代码面在两套主题下相同。
+const tokens = { keyword: '#FF7B72', string: '#A5D6FF', constant: '#79C0FF', function: '#D2A8FF', variable: '#FFA657', tag: '#7EE787', comment: '#8B949E' };
+for (const [name, c] of Object.entries(tokens)) {
+  const r = ratio(c, light['code-bg']);
+  const ok = r >= 4.5; if (!ok) fail++;
+  console.log(`code  ${name.padEnd(10)} on code-bg  ${r.toFixed(2).padStart(6)}  need 4.5  ${ok ? 'ok' : 'FAIL'}`);
+}
+for (const [name, t] of [['light', light], ['dark', dark], ['sysdk', systemDark]]) {
   for (const [f, b, min] of pairs) {
     const r = ratio(t[f], t[b]);
     const ok = r >= min; if (!ok) fail++;

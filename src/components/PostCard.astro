@@ -1,9 +1,9 @@
 ---
-import { fmtDate, type Post } from '../data/posts';
+import { fmtDate, readingMinutes, type Post } from '../data/posts';
 const { post } = Astro.props as { post: Post };
 ---
 <a class="card" href={`/posts/${post.id}/`}>
-  <span class="meta"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time></span>
+  <span class="meta"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time> · 约 {readingMinutes(post.body)} 分钟</span>
   <h3>{post.data.title}</h3>
   <p>{post.data.description}</p>
   <span class="tags">{post.data.tags.map((t) => <span class="tag">{t}</span>)}</span>
